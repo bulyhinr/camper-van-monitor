@@ -423,7 +423,8 @@ sensor:
       float ay = id(mpu_accel_y).state;
       float az = id(mpu_accel_z).state;
       if (isnan(ax) || isnan(ay) || isnan(az)) return NAN;
-      return (atan2(ay, az) * 180.0 / 3.14159265);
+      float raw_roll = (atan2(ay, az) * 180.0 / 3.14159265);
+      return raw_roll - 5.2; // Калибровка горизонта (смещение +5.2°)
 
   # Вычисление угла тангажа (Pitch - наклон вперед/назад)
   - platform: template
@@ -437,7 +438,8 @@ sensor:
       float ay = id(mpu_accel_y).state;
       float az = id(mpu_accel_z).state;
       if (isnan(ax) || isnan(ay) || isnan(az)) return NAN;
-      return (atan2(ax, sqrt(ay * ay + az * az)) * 180.0 / 3.14159265);
+      float raw_pitch = (atan2(ax, sqrt(ay * ay + az * az)) * 180.0 / 3.14159265);
+      return raw_pitch + 2.5; // Калибровка горизонта (смещение -2.5°)
 
   # Аналоговый уровень датчика газа MQ-9 (Пол, AO на GPIO 35)
   - platform: adc
@@ -592,8 +594,8 @@ display:
           it.print(660, 150, id(font_large), COLOR_ON, TextAlign::TOP_CENTER, "! OPEN !");
           it.print(661, 150, id(font_large), COLOR_ON, TextAlign::TOP_CENTER, "! OPEN !");
         } else {
-          it.rectangle(575, 140, 170, 52, COLOR_ON);
-          it.print(660, 155, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "CLOSED");
+          it.filled_rectangle(575, 140, 170, 52, COLOR_ON);
+          it.print(660, 155, id(font_card_title), COLOR_OFF, TextAlign::TOP_CENTER, "CLOSED");
         }
 
         // Строка 2: Люк 2 (Kitchen)
@@ -607,8 +609,8 @@ display:
           it.print(660, 230, id(font_large), COLOR_ON, TextAlign::TOP_CENTER, "! OPEN !");
           it.print(661, 230, id(font_large), COLOR_ON, TextAlign::TOP_CENTER, "! OPEN !");
         } else {
-          it.rectangle(575, 220, 170, 52, COLOR_ON);
-          it.print(660, 235, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "CLOSED");
+          it.filled_rectangle(575, 220, 170, 52, COLOR_ON);
+          it.print(660, 235, id(font_card_title), COLOR_OFF, TextAlign::TOP_CENTER, "CLOSED");
         }
 
         // Строка 3: Люк 3 (Bed Area)
@@ -622,8 +624,8 @@ display:
           it.print(660, 310, id(font_large), COLOR_ON, TextAlign::TOP_CENTER, "! OPEN !");
           it.print(661, 310, id(font_large), COLOR_ON, TextAlign::TOP_CENTER, "! OPEN !");
         } else {
-          it.rectangle(575, 300, 170, 52, COLOR_ON);
-          it.print(660, 315, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "CLOSED");
+          it.filled_rectangle(575, 300, 170, 52, COLOR_ON);
+          it.print(660, 315, id(font_card_title), COLOR_OFF, TextAlign::TOP_CENTER, "CLOSED");
         }
 
         // Информационный блок снизу
@@ -860,9 +862,9 @@ display:
         it.print(431, 296, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "OPEN");
         it.print(432, 296, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "OPEN");
       } else {
-        it.rectangle(378, 288, 106, 36, COLOR_ON);
-        it.print(431, 296, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "CLOSED");
-        it.print(432, 296, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "CLOSED");
+        it.filled_rectangle(378, 288, 106, 36, COLOR_ON);
+        it.print(431, 296, id(font_card_title), COLOR_OFF, TextAlign::TOP_CENTER, "CLOSED");
+        it.print(432, 296, id(font_card_title), COLOR_OFF, TextAlign::TOP_CENTER, "CLOSED");
       }
 
       // Люк 2 (Средний / Кухня)
@@ -876,9 +878,9 @@ display:
         it.print(431, 359, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "OPEN");
         it.print(432, 359, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "OPEN");
       } else {
-        it.rectangle(378, 351, 106, 36, COLOR_ON);
-        it.print(431, 359, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "CLOSED");
-        it.print(432, 359, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "CLOSED");
+        it.filled_rectangle(378, 351, 106, 36, COLOR_ON);
+        it.print(431, 359, id(font_card_title), COLOR_OFF, TextAlign::TOP_CENTER, "CLOSED");
+        it.print(432, 359, id(font_card_title), COLOR_OFF, TextAlign::TOP_CENTER, "CLOSED");
       }
 
       // Люк 3 (Задний / Спальня)
@@ -892,9 +894,9 @@ display:
         it.print(431, 422, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "OPEN");
         it.print(432, 422, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "OPEN");
       } else {
-        it.rectangle(378, 414, 106, 36, COLOR_ON);
-        it.print(431, 422, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "CLOSED");
-        it.print(432, 422, id(font_card_title), COLOR_ON, TextAlign::TOP_CENTER, "CLOSED");
+        it.filled_rectangle(378, 414, 106, 36, COLOR_ON);
+        it.print(431, 422, id(font_card_title), COLOR_OFF, TextAlign::TOP_CENTER, "CLOSED");
+        it.print(432, 422, id(font_card_title), COLOR_OFF, TextAlign::TOP_CENTER, "CLOSED");
       }
 
       // ==========================================
