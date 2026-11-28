@@ -926,8 +926,7 @@ display:
         if (b_y < 293) b_y = 293;
         if (b_y > 341) b_y = 341;
       }
-      it.circle(b_x, b_y, 6, COLOR_ON);
-      it.circle(b_x, b_y, 5, COLOR_ON);
+      it.filled_circle(b_x, b_y, 6, COLOR_ON);
 
       // Бейдж статуса горизонта (двойная контурная рамка)
       bool level_ok = (!isnan(roll) && !isnan(pitch) && abs(roll) <= 2.0 && abs(pitch) <= 2.0);
